@@ -8,7 +8,18 @@
       <a class="button button-secondary" href="{{hero.secondaryCta.href}}">{{hero.secondaryCta.label}}</a>
     </div>
   </div>
-  <div class="terminal-stack" aria-label="Gjallr command examples">
-    {{terminals}}
+  <div class="hero-visual" aria-label="Gjallr rescue process visual">
+    <a class="salvage-visual" href="{{asset:hero.image}}" aria-label="{{hero.imageLinkLabel}}">
+      <img src="{{asset:hero.image}}" alt="{{hero.imageAlt}}" width="1672" height="941" fetchpriority="high">
+    </a>
+    <div class="evidence-stream" aria-hidden="true">
+      <span style="--delay: 0ms">SQL dump</span>
+      <span style="--delay: 520ms">old media</span>
+      <span style="--delay: 1040ms">routes</span>
+      <span style="--delay: 1560ms">visual clues</span>
+    </div>
+    <div class="terminal-stack" aria-label="Gjallr command examples">
+      {{terminals}}
+    </div>
   </div>
 </section>

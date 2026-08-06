@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gjallr Design System</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07090d;
+        --bg-soft: #0d1118;
+        --surface: #111821;
+        --surface-strong: #172232;
+        --line: #263548;
+        --line-soft: #2c3949;
+        --text: #f3f6f8;
+        --muted: #aab5c4;
+        --quiet: #7e8a9b;
+        --signal: #7dd3fc;
+        --accent: #b7f36b;
+        --danger: #ff8c6b;
+        --rescue-bg: #f1ece2;
+        --rescue-paper: #fbf7f1;
+        --rescue-ink: #1e1a16;
+        --rescue-muted: #6d6459;
+        --rescue-line: #d2c6b5;
+        --rescue-accent: #8a5d3b;
+        --rescue-link: #6d2514;
+        --radius: 8px;
+        --shadow: 0 28px 90px rgba(0, 0, 0, 0.34);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        margin: 0;
+        background:
+          radial-gradient(circle at 16% 0%, rgba(125, 211, 252, 0.13), transparent 34rem),
+          linear-gradient(180deg, #07090d 0%, #0a0e14 48%, #07090d 100%);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      body::before {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        content: "";
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        background-size: 42px 42px;
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 74%);
+      }
+
+      main {
+        width: min(1160px, calc(100% - 2rem));
+        margin: 0 auto;
+        padding: 56px 0 72px;
+      }
+
+      section + section {
+        margin-top: 64px;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        overflow-wrap: anywhere;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        letter-spacing: 0;
+        line-height: 1.05;
+      }
+
+      h1 {
+        max-width: 13ch;
+        font-size: clamp(2.7rem, 7vw, 5.2rem);
+      }
+
+      h2 {
+        margin-bottom: 20px;
+        font-size: clamp(1.8rem, 4vw, 3.2rem);
+      }
+
+      h3 {
+        font-size: 1.08rem;
+      }
+
+      p {
+        max-width: 68ch;
+        margin: 0;
+        color: var(--muted);
+        font-size: 1.02rem;
+        line-height: 1.7;
+      }
+
+      code {
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      }
+
+      .hero {
+        display: grid;
+        min-height: 76vh;
+        grid-template-columns: minmax(0, 1fr) minmax(19rem, 0.72fr);
+        gap: 3rem;
+        align-items: center;
+      }
+
+      .kicker {
+        margin-bottom: 0.8rem;
+        color: var(--accent);
+        font-size: 0.77rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .lede {
+        margin-top: 1.3rem;
+        font-size: 1.08rem;
+        line-height: 1.72;
+      }
+
+      .actions,
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .actions {
+        margin-top: 1.6rem;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 2.75rem;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 0.72rem 1rem;
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      .button.primary {
+        border-color: rgba(125, 211, 252, 0.45);
+        background: var(--signal);
+        color: #071018;
+      }
+
+      .button.secondary {
+        background: rgba(17, 24, 33, 0.86);
+        color: var(--text);
+      }
+
+      .panel,
+      .card,
+      .terminal {
+        border: 1px solid var(--line-soft);
+        border-radius: var(--radius);
+        background: rgba(17, 24, 33, 0.82);
+      }
+
+      .panel {
+        padding: 20px;
+        box-shadow: var(--shadow);
+      }
+
+      .token-grid,
+      .component-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .swatch,
+      .card {
+        min-height: 10rem;
+        padding: 1rem;
+      }
+
+      .swatch {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        border: 1px solid var(--line-soft);
+        border-radius: var(--radius);
+        color: var(--text);
+      }
+
+      .swatch strong,
+      .card strong {
+        display: block;
+        margin-bottom: 0.4rem;
+      }
+
+      .swatch span,
+      .card span {
+        color: inherit;
+        opacity: 0.74;
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        font-size: 0.82rem;
+      }
+
+      .surface { background: var(--surface); }
+      .signal { background: var(--signal); color: #071018; }
+      .accent { background: var(--accent); color: #071018; }
+      .danger { background: var(--danger); color: #071018; }
+      .quiet { background: var(--quiet); color: #071018; }
+      .paper { background: var(--rescue-paper); color: var(--rescue-ink); }
+
+      .type-sample {
+        display: grid;
+        gap: 1rem;
+        padding: 20px;
+      }
+
+      .display-sample {
+        color: var(--text);
+        font-size: clamp(2.2rem, 5vw, 4.8rem);
+        font-weight: 800;
+        line-height: 1.02;
+      }
+
+      .mono-sample {
+        color: var(--accent);
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        font-size: 0.9rem;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid rgba(125, 211, 252, 0.34);
+        border-radius: 999px;
+        padding: 0.34rem 0.54rem;
+        background: rgba(7, 9, 13, 0.7);
+        color: var(--signal);
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .chip.good {
+        border-color: rgba(183, 243, 107, 0.38);
+        color: var(--accent);
+      }
+
+      .chip.bad {
+        border-color: rgba(255, 140, 107, 0.42);
+        color: var(--danger);
+      }
+
+      .terminal {
+        overflow: hidden;
+        background: rgba(4, 8, 12, 0.88);
+      }
+
+      .terminal-title {
+        border-bottom: 1px solid var(--line-soft);
+        padding: 0.72rem 0.9rem;
+        color: var(--quiet);
+        font-size: 0.78rem;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .terminal pre {
+        margin: 0;
+        padding: 1rem;
+        overflow-x: auto;
+      }
+
+      .terminal code {
+        display: block;
+        min-width: max-content;
+        color: #d9f99d;
+        font-size: 0.86rem;
+        line-height: 1.7;
+        white-space: pre;
+      }
+
+      .rescue-runtime {
+        border: 1px solid var(--rescue-line);
+        border-radius: 4px;
+        padding: 20px;
+        background: linear-gradient(180deg, #e7ddcf 0, var(--rescue-bg) 180px);
+        color: var(--rescue-ink);
+        font-family: Georgia, "Times New Roman", serif;
+      }
+
+      .rescue-runtime h3 {
+        color: var(--rescue-ink);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.8rem;
+      }
+
+      .rescue-runtime p {
+        color: var(--rescue-muted);
+      }
+
+      .rescue-runtime a {
+        color: var(--rescue-link);
+      }
+
+      .adjustments {
+        display: grid;
+        gap: 0.75rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .adjustments li {
+        border-left: 3px solid var(--danger);
+        padding: 0.2rem 0 0.2rem 0.9rem;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      @media (max-width: 860px) {
+        .hero,
+        .token-grid,
+        .component-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media print {
+        :root {
+          color-scheme: light;
+        }
+
+        body {
+          background: #ffffff;
+          color: #111111;
+        }
+
+        body::before {
+          display: none;
+        }
+
+        .panel,
+        .card,
+        .terminal {
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <div>
+          <p class="kicker">Gjallr design system</p>
+          <h1>Evidence first. Decoration last.</h1>
+          <p class="lede">Gjallr should feel like a salvage rig with good instruments: dark, precise, compact, and clear about what is known, missing, or unsafe.</p>
+          <div class="actions">
+            <a class="button primary" href="../../DESIGN.md">Read DESIGN.md</a>
+            <a class="button secondary" href="site/index.html">Project site</a>
+          </div>
+        </div>
+        <div class="terminal" aria-label="Command sample">
+          <div class="terminal-title">Rescue flow</div>
+          <pre><code>$ php artisan gjallr:analyze-source
+$ php artisan gjallr:import
+$ php artisan gjallr:build</code></pre>
+        </div>
+      </section>
+
+      <section>
+        <p class="kicker">Color tokens</p>
+        <h2>Main palette</h2>
+        <div class="token-grid">
+          <div class="swatch surface"><strong>Surface</strong><span>#111821</span></div>
+          <div class="swatch signal"><strong>Signal</strong><span>#7DD3FC</span></div>
+          <div class="swatch accent"><strong>Evidence</strong><span>#B7F36B</span></div>
+          <div class="swatch danger"><strong>Unsafe</strong><span>#FF8C6B</span></div>
+          <div class="swatch quiet"><strong>Quiet metadata</strong><span>#7E8A9B</span></div>
+          <div class="swatch paper"><strong>Runtime paper</strong><span>#FBF7F1</span></div>
+        </div>
+      </section>
+
+      <section>
+        <p class="kicker">Typography</p>
+        <h2>Type scale</h2>
+        <div class="panel type-sample">
+          <div class="display-sample">Dead sites still have useful bones.</div>
+          <p>Inter carries the product surface. It stays plain, sharp, and readable under pressure.</p>
+          <div class="mono-sample">storage/app/gjallr/build/example/dossier.json</div>
+        </div>
+      </section>
+
+      <section>
+        <p class="kicker">Components</p>
+        <h2>Working pieces</h2>
+        <div class="component-grid">
+          <article class="card">
+            <strong>Evidence card</strong>
+            <p>One compact finding, count, warning, or handoff note. If it needs subsections, it is not a card.</p>
+          </article>
+          <article class="card">
+            <strong>Evidence chips</strong>
+            <div class="chip-row">
+              <span class="chip">SQL dump</span>
+              <span class="chip good">Recovered</span>
+              <span class="chip bad">Unsafe PHP</span>
+            </div>
+          </article>
+          <article class="terminal">
+            <div class="terminal-title">Terminal</div>
+            <pre><code>content: 148
+media: 37
+missing: 6</code></pre>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <p class="kicker">Runtime variant</p>
+        <h2>Imported content view</h2>
+        <div class="rescue-runtime">
+          <h3>Rescued from WordPress.</h3>
+          <p>Theme signal: twentyseventeen. This warmer treatment belongs to rescued content browsing and archive evidence, not the product surface.</p>
+          <p><a href="#">Open legacy route</a></p>
+        </div>
+      </section>
+
+      <section>
+        <p class="kicker">Guardrails</p>
+        <h2>Keep this from drifting</h2>
+        <ul class="adjustments">
+          <li>The project site and runtime use two palettes. That split is intentional. Keep the archive palette contained to imported content.</li>
+          <li>The rescued runtime CSS now lives in <code>public/css/rescue-runtime.css</code>. If the runtime grows into a richer app surface, move it into the Vite pipeline.</li>
+          <li>The Tailwind theme now carries the Gjallr and rescue color tokens. If tokens drift, update <code>DESIGN.md</code> first, then CSS.</li>
+          <li>The project site already has reduced-motion coverage. Any new scan, reveal, or terminal animation needs to join that media query.</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

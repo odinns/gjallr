@@ -1,19 +1,20 @@
 # Gjallr
 
-Gjallr rescues dead backed-up websites into clean Laravel reconstruction paths.
+Gjallr picks through dead backed-up websites for the gold a builder needs.
 
-It started with WordPress because WordPress leaves excellent rubble. The larger job is older and messier: find the site root, pair the right SQL dump, understand what kind of site died, and give a human builder enough evidence to rebuild it properly.
+It started with WordPress because WordPress leaves excellent rubble. The larger job is messier: find the source root, pair the right SQL dump, inspect safely, recover the material, and make the evidence readable before anyone starts rebuilding.
 
 Project site: <https://odinns.github.io/gjallr/>
 
 ## What It Does
 
-- Profiles WordPress dumps, site trees, and archive evidence.
-- Helps analyse custom PHP, static, mixed, and backup-folder mess before choosing an importer.
-- Imports posts, pages, comments, terms, menus, media records, SEO fields, and legacy query redirects.
-- Serves a read-only Laravel runtime without booting WordPress.
-- Recovers missing upload evidence from the Internet Archive when asked.
-- Writes build dossiers for human and AI reconstruction work.
+- Recovers textual content, comments, captions, forms, menus, slugs, dates, and metadata.
+- Inventories media, assets, downloads, upload records, and missing files.
+- Inspects SQL tables and structured data before choosing an importer.
+- Preserves routes, redirects, canonical hints, and SEO clues.
+- Extracts colors, typography, spacing clues, layout regions, and screenshot evidence.
+- Compares Wayback snapshots when the archive is useful and bounded.
+- Writes builder dossiers and static rescue reports for human and AI reconstruction work.
 
 ## What It Does Not Do
 
@@ -21,6 +22,7 @@ Project site: <https://odinns.github.io/gjallr/>
 - Emulate plugins or themes.
 - Generate a finished website by magic.
 - Turn into a CMS with a fake moustache.
+- Run old PHP, plugins, themes, cron jobs, shell files, uploaded code, or old-site JavaScript.
 
 ## Analyze A Source
 
@@ -119,15 +121,27 @@ The dossier includes:
 - taxonomy paths
 - media paths and local availability
 - redirect rules
-- builder notes
+- safety findings and uncertainty
+- visual tokens and layout evidence when available
+- builder notes and an AI frontend brief
 
 Artifacts are written under `storage/app/gjallr/build/`.
+
+## Static Rescue Reports
+
+The rescue skill can also produce a static report from extracted evidence. It opens from the local filesystem, uses Gjallr-owned HTML/CSS/JS, and does not run old-site scripts.
+
+The report is for inspection, not performance. It shows the verdict, safety findings, source roots, SQL matches, content samples, media status, color swatches, layout notes, Wayback comparison notes, and the rebuild brief.
+
+Recovered colors are evidence swatches, not the report skin. The builder drives the final site.
 
 ## Agent Rescue Skill
 
 Gjallr includes a bundled agent skill at `skills/dead-site-rescue/SKILL.md`.
 
-Use it when the source is not obviously WordPress, or when the database dump sits beside the site instead of inside it. The skill forces the agent to inspect filesystem signals and SQL schema before deciding what kind of rescue is possible.
+Use it when the source is not obviously WordPress, when the database dump sits beside the site instead of inside it, or when the goal is a safety-first material dossier and static rescue report. The skill forces the agent to inspect filesystem signals, SQL schema, content, media, colors, layout evidence, and Wayback clues before deciding what kind of rescue is possible.
+
+Gjallr’s frontend defaults are Laravel, Blade, Tailwind v4, and Alpine.js. No UI kit is added by default. Modern tools are defaults, not taste.
 
 ## Development
 

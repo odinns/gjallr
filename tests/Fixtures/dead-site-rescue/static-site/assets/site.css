@@ -1,0 +1,31 @@
+:root {
+  --brand: #8a3b12;
+  --paper: #fff8ef;
+}
+
+body {
+  color: #24160f;
+  background: var(--paper);
+  font-family: Georgia, serif;
+  margin: 0;
+}
+
+.site-header {
+  padding: 24px;
+}
+
+.hero {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.content-card {
+  border-color: rgba(138, 59, 18, .25);
+  padding: 32px;
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding: 18px;
+  }
+}

@@ -8,4 +8,26 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-gjallr-background: #07090d;
+    --color-gjallr-background-soft: #0d1118;
+    --color-gjallr-surface: #111821;
+    --color-gjallr-surface-strong: #172232;
+    --color-gjallr-line: #263548;
+    --color-gjallr-line-soft: #2c3949;
+    --color-gjallr-text: #f3f6f8;
+    --color-gjallr-muted: #aab5c4;
+    --color-gjallr-quiet: #7e8a9b;
+    --color-gjallr-signal: #7dd3fc;
+    --color-gjallr-accent: #b7f36b;
+    --color-gjallr-danger: #ff8c6b;
+    --color-rescue-background: #f1ece2;
+    --color-rescue-paper: #fbf7f1;
+    --color-rescue-ink: #1e1a16;
+    --color-rescue-muted: #6d6459;
+    --color-rescue-line: #d2c6b5;
+    --color-rescue-accent: #8a5d3b;
+    --color-rescue-link: #6d2514;
+    --radius-gjallr-sm: 4px;
+    --radius-gjallr-md: 8px;
+    --spacing-gjallr-section: 88px;
 }
