@@ -6,7 +6,7 @@
     "readmeUrl": "https://github.com/odinns/gjallr#readme",
     "licenseUrl": "https://github.com/odinns/gjallr/blob/main/LICENSE",
     "tagline": "Rescue dead backed-up websites. Rebuild them properly.",
-    "description": "Gjallr analyses old website folders, SQL dumps, media evidence, URLs, and archive clues, then turns the salvage into a Laravel reconstruction path.",
+    "description": "Gjallr analyses old website folders, SQL dumps, media, URLs, visual clues, and archive evidence, then turns the salvage into a readable rebuild dossier.",
     "skin": "odinn-dark",
     "logo": {
       "mark": "assets/brand/gjallr-mark.svg",
@@ -16,6 +16,8 @@
   },
   "nav": [
     { "label": "Saves", "href": "#saves" },
+    { "label": "Proof", "href": "#proof" },
+    { "label": "Map", "href": "#repo-map" },
     { "label": "Pipeline", "href": "#pipeline" },
     { "label": "Skill", "href": "#skills" },
     { "label": "AI handoff", "href": "#ai-handoff" },
@@ -25,8 +27,11 @@
   ],
   "hero": {
     "eyebrow": "Dead site rescue for Laravel builders",
-    "title": "Rescue dead backed-up websites. Rebuild them properly.",
-    "body": "Gjallr finds the useful ore in old website folders, SQL dumps, WordPress installs, custom PHP projects, static exports, and archive snapshots. Then it writes the evidence a builder can hand to an AI with frontend taste.",
+    "title": "Dead sites still have useful bones.",
+    "body": "Gjallr inventories old source trees, inspects SQL dumps, extracts content and visual evidence, checks Wayback when it matters, and writes a rescue report a builder can actually use. Not a vibe. A working salvage rig.",
+    "image": "assets/gjallr-salvage-visual.png",
+    "imageAlt": "Illustration of untrusted dead website material being sorted into clean evidence and a rebuild dossier.",
+    "imageLinkLabel": "Open the Gjallr salvage process illustration full size",
     "primaryCta": { "label": "View on GitHub", "href": "https://github.com/odinns/gjallr" },
     "secondaryCta": { "label": "Read the README", "href": "https://github.com/odinns/gjallr#readme" }
   },
@@ -53,12 +58,28 @@
       "id": "saves",
       "kicker": "What it saves",
       "title": "The useful parts survive the fire.",
-      "body": "Gjallr keeps the material a builder actually needs, without pretending every dead site was WordPress.",
+      "body": "Gjallr keeps the material a builder actually needs, without pretending every dead site was WordPress or every rebuild should copy the old mess.",
       "items": [
-        { "title": "Content and structure", "body": "Posts, pages, custom records, generated HTML, menus, comments, authors, slugs, and dates." },
-        { "title": "URLs and redirects", "body": "Legacy paths, query redirects, canonical hints, and enough routing evidence to avoid breaking old links." },
-        { "title": "Media evidence", "body": "Upload records, local file checks, recovered archive copies, and clear misses when a file is gone." },
-        { "title": "SEO context", "body": "Titles, descriptions, open graph fields, and the old clues that explain why a page mattered." }
+        { "title": "Textual content", "body": "Headings, body copy, lists, tables, captions, forms, comments, authors, dates, and useful generated HTML." },
+        { "title": "Media and assets", "body": "Images, downloads, upload records, local file checks, recovered archive copies, and clear misses when a file is gone." },
+        { "title": "Tables and data", "body": "SQL tables, custom records, settings, members, forms, products, events, and the mapping clues that explain them." },
+        { "title": "Routes and SEO", "body": "Legacy paths, redirects, canonical hints, titles, descriptions, Open Graph fields, and old-link preservation notes." },
+        { "title": "Visual language", "body": "Colors, fonts, spacing clues, layout regions, repeated components, responsive hints, and screenshot evidence." },
+        { "title": "Browsable reports", "body": "Static rescue reports that make the evidence readable before the builder or AI starts sketching the final site." }
+      ]
+    },
+    {
+      "id": "proof",
+      "kicker": "Already here",
+      "title": "This is more than a README with boots on.",
+      "body": "Gjallr now has the boring, valuable parts: commands, a Laravel runtime, a rescue skill pack, helper scripts, fixtures, tests, and a static project site. The useful sort of bragging.",
+      "items": [
+        { "title": "A real Laravel runtime", "body": "Imported material is served through normal Laravel routes: homepage, content pages, taxonomy archives, navigation, comments, media, and AI-friendly JSON." },
+        { "title": "WordPress import that does work", "body": "Posts, pages, comments, terms, menus, media records, SEO fields, redirects, and legacy query paths already map into clean Laravel tables." },
+        { "title": "Wayback support with brakes", "body": "Archive checks, missing-media recovery, and URL discovery are opt-in, bounded, dry-run friendly, and stored as evidence instead of gospel." },
+        { "title": "A rescue skill pack", "body": "The bundled agent skill covers safety, content extraction, asset salvage, SQL inspection, visual tokens, static rendering, Wayback comparison, and builder handoff." },
+        { "title": "Read-only helper scripts", "body": "Source inventory, SQL inventory, HTML extraction, CSS token extraction, optional Playwright screenshots, and static report generation live in the repo." },
+        { "title": "Tests for the ugly bits", "body": "Fixtures cover WordPress imports, static HTML, custom PHP treated as inert text, suspicious code detection, Wayback recovery, and report generation." }
       ]
     },
     {
@@ -87,24 +108,35 @@
   "pipeline": {
     "id": "pipeline",
     "kicker": "Pipeline",
-    "title": "From archive mess to rebuild dossier.",
+    "title": "From archive mess to readable rebuild evidence.",
     "steps": [
       { "title": "Identify", "body": "Find likely site roots and SQL dumps across old project folders, hosting backups, duplicated volumes, and dated snapshots." },
-      { "title": "Analyze", "body": "Inspect filesystem signals and SQL tables before deciding whether this is WordPress, custom PHP, static, mixed, or something worse." },
-      { "title": "Import", "body": "Map known source types into clean Laravel tables. When no importer exists, write the evidence and mapping plan first." },
-      { "title": "Serve", "body": "Browse rescued content through normal Laravel routes when a read-only runtime makes sense. No WordPress boot. No plugin roulette." },
-      { "title": "Recover", "body": "Ask Wayback for missing media and URL evidence when the archive is useful and the limits are clear." },
-      { "title": "Build", "body": "Write reconstruction dossiers with inventories, paths, media status, redirects, builder notes, and enough context for an AI-assisted frontend rebuild." }
+      { "title": "Inspect safely", "body": "Treat old PHP, plugins, themes, uploads, shell files, and scripts as inert evidence. Flag suspicious code before rendering anything." },
+      { "title": "Extract material", "body": "Pull out content, media, tables, routes, SEO clues, colors, fonts, layout regions, and missing-file evidence." },
+      { "title": "Compare Wayback", "body": "Use bounded archive requests to compare copy, layout, media, and URLs when the archive can answer a real question." },
+      { "title": "Write dossier", "body": "Record what survived, what is missing, what is uncertain, what should be reproduced, and what should be simplified." },
+      { "title": "Browse report", "body": "Generate a static rescue report with no old-site JavaScript and no external runtime dependency." },
+      { "title": "Rebuild", "body": "Use Laravel, Blade, Tailwind v4, and Alpine.js as modern defaults. The builder still decides what the final site becomes." }
     ]
+  },
+  "repoMap": {
+    "id": "repo-map",
+    "kicker": "Repo map",
+    "title": "The whole salvage rig, one picture.",
+    "body": "This map shows the sharp edge of the project: untrusted source goes through ingestion, crosses a guarded transformation boundary, then becomes a clean Laravel runtime and builder handoff. The warning badges mark the parts that deserve adult supervision.",
+    "image": "assets/gjallr-repo-map.png",
+    "alt": "Graphical repository map for Gjallr showing untrusted source material, CLI entry points, WordPress and Wayback ingestion, the transformation boundary, clean Laravel runtime, builder handoff, supporting surfaces, hotspots, and improvement targets.",
+    "caption": "Generated from the current repo structure. The map is evidence, not prophecy.",
+    "linkLabel": "Open the Gjallr repo map image full size"
   },
   "skills": {
     "id": "skills",
     "kicker": "Bundled skill",
     "title": "Teach the agent to stop guessing.",
-    "body": "The first rescue skill tells an agent how to analyse random old web projects before touching Laravel code. It treats WordPress as one case, not the default answer.",
+    "body": "The rescue skill tells an agent how to inspect old web projects as hostile evidence before touching Laravel code. It treats WordPress as one case, not the default answer.",
     "items": [
       { "title": "Pair roots and dumps", "body": "Find likely site roots, nearby SQL dumps, dated backups, duplicated volume copies, and path/name clues that belong together." },
-      { "title": "Inspect before importing", "body": "Check entrypoints, config files, table names, prefixes, media folders, admin areas, and generated output before choosing a rescue path." },
+      { "title": "Extract before importing", "body": "Recover content, media, SQL tables, routes, colors, layout clues, screenshots, safety findings, and uncertainty before choosing a rescue path." },
       { "title": "Daddy's Birthday rule", "body": "The demo case is not a WordPress proof. It is the reason Gjallr must handle custom PHP and archive mess without making lazy assumptions." }
     ]
   },
@@ -112,22 +144,36 @@
     "id": "ai-handoff",
     "kicker": "AI handoff",
     "title": "The builder still drives.",
-    "body": "Gjallr is meant to hand a website builder clean evidence: source classification, rescued routes, content, media status, SQL clues, archive snapshots, and rebuild notes. The builder can then direct a frontend-skilled AI agent to produce the real site instead of guessing from rubble.",
+    "body": "Gjallr is meant to hand a website builder clean evidence: safety findings, source classification, rescued routes, content, media status, SQL clues, colors, layout evidence, archive snapshots, and rebuild notes. The builder can then direct a frontend-skilled AI agent instead of guessing from rubble.",
     "items": [
-      { "title": "Give the AI evidence", "body": "Use the dossier, schema notes, JSON page views, recovered media paths, old URLs, and Wayback references as the source material." },
+      { "title": "Give the AI evidence", "body": "Use the dossier, rescue report, schema notes, JSON page views, visual tokens, media paths, old URLs, and Wayback references as the source material." },
       { "title": "Keep taste with the builder", "body": "The AI can draft layouts, components, copy structure, and responsive details. The builder decides what survives." },
-      { "title": "Useful agent brief", "body": "Rebuild this as a clean Laravel frontend. Preserve content intent, routes, SEO context, and media evidence. Do not recreate WordPress." }
+      { "title": "Useful agent brief", "body": "Rebuild this as a clean Laravel frontend with Blade, Tailwind v4, and Alpine.js. Preserve intent, routes, SEO context, and media evidence. Do not recreate WordPress." }
     ]
   },
   "showcase": {
     "id": "showcase",
-    "kicker": "Showcase slot",
-    "title": "Make room for the rescue proof.",
-    "body": "A real rescue example belongs here: the dead source, the Wayback snapshot, and the rebuilt result. The page is ready for screenshots once the right site turns up.",
+    "kicker": "Rescue proof",
+    "title": "The demo slot is waiting for a proper corpse.",
+    "body": "The product surface is ready for a real rescue example: dead source, archive evidence, rescue report, and rebuilt Laravel result. Until then, the fixtures prove the machinery without pretending a toy screenshot is a case study.",
     "frames": [
       { "label": "Source", "title": "Dead source", "body": "A screenshot of the site as found: missing media, old PHP shell, broken WordPress theme, static export, or whatever state it died in." },
-      { "label": "Wayback", "title": "Archived reference", "body": "A Wayback snapshot showing what the site used to look like, useful details, and recovered evidence." },
-      { "label": "Result", "title": "Rebuilt Laravel site", "body": "The finished rebuild: clean frontend, preserved content intent, routes kept sane, and the dead source nowhere near production." }
+      {
+        "label": "Wayback",
+        "title": "Archived reference",
+        "body": "A Wayback snapshot showing what the site used to look like, useful details, and recovered evidence.",
+        "image": "assets/gjallr-wayback-visual.png",
+        "alt": "Technical illustration of dead source material compared against Wayback archive evidence and recovered route and media clues.",
+        "linkLabel": "Open the Wayback comparison visual full size"
+      },
+      {
+        "label": "Report",
+        "title": "Rescue report",
+        "body": "The static rescue report turns safety findings, content, media, routes, visual tokens, and rebuild notes into something a builder can inspect.",
+        "image": "assets/gjallr-report-visual.png",
+        "alt": "Technical illustration of Gjallr static rescue report panels and builder dossier evidence.",
+        "linkLabel": "Open the rescue report visual full size"
+      }
     ]
   },
   "quickStart": {
@@ -154,8 +200,8 @@
     "body": "Gjallr nods at Gjallarhorn, the horn sounded to wake gods and announce the end of an age. That fits because a dead WordPress site is already the end of an age. Gjallr sounds the alarm, gathers what survived, and turns wreckage into evidence for a proper rebuild."
   },
   "cta": {
-    "title": "Start with the evidence.",
-    "body": "The repo has the commands, tests, boundaries, and first rescue skill. Gjallr makes the rubble legible so a builder and a frontend-capable AI can finish the actual site.",
+    "title": "The salvage rig exists.",
+    "body": "Gjallr has the commands, tests, runtime boundaries, Wayback support, rescue skill, helper scripts, and static report generator. Feed it dead source material. Get readable evidence. Then rebuild with your hands on the wheel.",
     "links": [
       { "label": "GitHub repo", "href": "https://github.com/odinns/gjallr" },
       { "label": "README", "href": "https://github.com/odinns/gjallr#readme" },

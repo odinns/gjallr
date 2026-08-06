@@ -1,114 +1,122 @@
 ---
 name: dead-site-rescue
-description: Analyse random dead backed-up websites, pair likely source folders with SQL dumps, classify the site type, and prepare a Laravel rescue dossier or rebuild plan. Use when rescuing old web projects, archive folders, WordPress sites, custom PHP apps, static sites, or messy backup volumes.
+description: Recover rebuild material from dead backed-up websites, old WordPress installs, custom PHP apps, static exports, SQL dumps, Wayback evidence, and messy hosting archives. Use when producing a safety-first rescue dossier, static rescue report, or Laravel rebuild brief from inert source material.
 ---
 
 # Dead Site Rescue
 
-Use this skill when the source is an old backed-up website and the first job is understanding the wreckage.
+Use this skill when the source is an old website and the job is to recover what a builder needs.
 
-The goal is not to force every site through the WordPress importer. WordPress is one detector. The real job is:
+The job is not to resurrect WordPress. The job is to pick through the rubble for the gold: copy, routes, media, tables, colors, layout clues, screenshots, archive evidence, and uncertainty.
 
 ```text
-Dead backed-up website in, analysed rescue dossier and Laravel reconstruction path out.
+Dead source in. Builder dossier and static rescue report out.
 ```
 
-## Rules
+Gjallr rebuilds with modern defaults: Laravel, Blade, Tailwind v4, and Alpine.js. Those are tools, not design opinions.
 
-- Do not assume WordPress from a folder name, old URL, or SQL dump name.
-- Inspect filesystem signals and SQL schema before choosing an importer.
-- Pair source folders and database dumps by path, names, timestamps, table prefixes, config values, and repeated archive copies.
-- Treat duplicates across volumes as evidence, not separate sites until proven otherwise.
-- Preserve uncertainty. If a claim is a guess, label it.
-- Keep the output useful to a builder directing a frontend-capable AI agent.
+## Hard Rules
+
+- Treat every old source tree as untrusted evidence.
+- Inspect files as inert text and bytes.
+- Never execute old PHP, plugins, themes, cron jobs, shell files, uploaded code, or old-site JavaScript.
+- Never load old scripts into the static report.
+- Do not assume WordPress. WordPress is one source type.
+- Keep ingestion mess out of the runtime. No `wp_*` thinking in Laravel runtime code.
+- Label guesses as guesses.
+- Prefer recovered evidence over component-library taste.
+- Produce material a builder can inspect before rebuilding anything.
 
 ## Workflow
 
-1. Find candidate site roots.
-   - Look for public web roots: `public_html`, `www`, `htdocs`, project folders, dated backups, and restored hosting archives.
-   - Prefer roots with entrypoints such as `index.php`, `index.html`, `.htaccess`, `wp-config.php`, `admin/`, `includes/`, `assets/`, `images/`, `css/`, or `js/`.
+1. **Safety gate**
+   - Read [safety.md](references/safety.md) when the source includes PHP, JS, uploads, plugins, themes, unknown archives, or anything suspicious.
+   - Inventory the source. Flag packed scripts, injected links, shells, strange writable code, spam markers, and executable upload files.
+   - Do not render source files until the suspicious surface is understood.
 
-2. Find database dumps.
-   - Include `*.sql`, `*.sql.gz`, `*.sql.zip`, `*.sql.bz2`, and `*.sql.xz`.
-   - Check nearby folders first, then sibling backup folders, dated snapshots, and duplicated volume paths.
-   - Record compression format, size, modified time, and likely project name.
+2. **Inventory source roots and dumps**
+   - Use `scripts/source_inventory.mjs --root <path> --out <file.json>` for filesystem evidence.
+   - Use `scripts/sql_inventory.mjs --root <path> --out <file.json>` or `--dump <dump.sql>` for SQL evidence.
+   - Pair roots and dumps by path, names, timestamps, table prefixes, config values, and repeated archive copies.
 
-3. Classify the site.
-   - WordPress signals: `wp-config.php`, `wp-content/`, `wp_posts`, `wp_options`, `wp_users`.
-   - Generic PHP signals: `config.php`, `database.php`, `admin/`, `include/`, `includes/`, `members/`, `template/`, custom table prefixes.
-   - Static or mixed signals: `index.html`, asset folders, generated pages, report exports, proof folders, and no obvious database dependency.
+3. **Extract rebuild material**
+   - Read [content-extraction.md](references/content-extraction.md) for content material.
+   - Use `scripts/extract_material.mjs --root <site-root> --out <file.json>` for headings, body text, links, images, forms, tables, metadata, and layout hints.
+   - Use `scripts/extract_css_tokens.mjs --root <site-root> --out <file.json>` for colors, fonts, breakpoints, selectors, and spacing clues.
+   - Read [asset-salvage.md](references/asset-salvage.md) when media, downloads, thumbnails, or missing uploads matter.
+   - Read [sql-inspection.md](references/sql-inspection.md) for custom tables and dump pairing.
 
-4. Inspect SQL before deciding.
-   - List tables and prefixes.
-   - Find content-like tables, user/member tables, settings tables, media/file tables, routes/slugs, and timestamps.
-   - Compare database names, table prefixes, and config credentials with source files.
+4. **Use Wayback when it earns the trip**
+   - Read [wayback-comparison.md](references/wayback-comparison.md).
+   - Prefer an exact snapshot and date when the user provides one.
+   - Dry-run first. Compare copy, layout, media, and routes. Treat archive evidence as evidence, not law.
 
-5. Choose the rescue target.
-   - Content import: structured content can map into Laravel models.
-   - Static preservation: generated HTML and assets are the source of truth.
-   - Read-only runtime: Gjallr can serve rescued material for inspection.
-   - Full rebuild: a builder uses the dossier, screenshots, Wayback evidence, and AI frontend work to produce the finished Laravel site.
+5. **Render safely when useful**
+   - Read [static-rendering.md](references/static-rendering.md).
+   - Use `scripts/render_static.mjs --root <site-root> --out <dir>` only for static HTML snapshots and only when Playwright is available.
+   - The renderer blocks network requests and script execution. Old-site JS remains dead.
 
-## Daddy's Birthday Giveaway Check
+6. **Write the dossier and report**
+   - Read [builder-handoff.md](references/builder-handoff.md) for the dossier and AI brief.
+   - Use `scripts/build_static_report.mjs --dossier <dossier.json> --out <report-dir>` to create a static report.
+   - The report is Gjallr-owned HTML/CSS/JS. No CDN. No old runtime dependency. No copied old scripts.
 
-Use Daddy's Birthday / Daddy's Day Giveaway as the reminder case.
+## Dossier Shape
 
-It has old website folders and SQL dumps, but no obvious `wp-config.php`. The WordPress-only detector missed it because the site appears to be an older custom PHP project.
-
-Known dump examples include:
-
-```text
-/Volumes/LIMA-2/Business/Projects/Daddys Day Giveaway/daddysda_giveaway.sql
-/Volumes/Odinns 2TB/Business/Projects/Daddys Day Giveaway/daddysda_giveaway.sql
-/Volumes/DATA/Business/Projects/Daddys Day Giveaway/daddysda_giveaway.sql
-/Volumes/OS/Users/Odinn/Business/Projects/Daddys Day Giveaway/daddysda_giveaway.sql
-/Volumes/LIMA-2/Business/Projects/Daddys Birthday/backup-20080219-0208/daddysbi_giveaway.sql.zip
-/Volumes/LIMA-2/Business/Projects/Daddys Birthday/giveaway40/daddysbi_giveaway40-20090303.sql
-/Volumes/LIMA-2/Business/Projects/Daddys Birthday/giveaway40/daddysbi_giveaway40.sql
-/Volumes/LIMA-2/Business/Projects/Daddys Birthday/giveaway40/odinnsorensen-giveaway.sql
-```
-
-If a task calls Daddy's Birthday Giveaway a WordPress proof case, correct it. It is the example that proves Gjallr must be broader than WordPress.
-
-## Dossier Format
-
-Return a dossier with these sections:
+Return or write a dossier with these top-level sections:
 
 ```markdown
 # Rescue Dossier: <site/project name>
 
 ## Verdict
-- Likely site type:
+- Likely source type:
 - Confidence:
 - Best rescue target:
 - Main uncertainty:
 
-## Evidence
+## Safety Findings
+- Suspicious files:
+- Suspicious code patterns:
+- Executable uploads:
+- Safe-to-render status:
+
+## Source Evidence
 - Candidate source roots:
 - Candidate SQL dumps:
 - Matching signals:
 - Duplicate copies:
 - Wayback or screenshot evidence:
 
-## Schema Notes
-- Tables:
-- Prefixes:
-- Content-like data:
-- User/member data:
-- Media/file data:
-- Settings/config matches:
+## Recovered Material
+- Textual content:
+- Routes and SEO clues:
+- Media and assets:
+- Tables and structured data:
+- Colors and visual language:
+- Layout evidence:
 
-## Rescue Plan
-- Immediate next command or inspection:
-- Importer or custom mapping needed:
+## Missing Or Uncertain
+- Missing files:
+- Conflicting evidence:
+- Archive-only claims:
+- Low-confidence guesses:
+
+## Builder Brief
+- What should be reproduced:
+- What should be simplified:
+- What should not be copied:
 - Laravel runtime shape:
-- Frontend rebuild inputs for AI:
-- Risks:
-
-## Do Not Do
-- Do not assume:
-- Do not import:
-- Do not rebuild:
+- AI frontend brief:
 ```
 
-Keep it concrete. A useful dossier beats a confident fairy tale.
+## Daddy's Birthday Rule
+
+Use Daddy's Birthday / Daddy's Day Giveaway as the reminder case.
+
+It has old website folders and SQL dumps, but no obvious `wp-config.php`. The WordPress-only detector missed it because the site appears to be an older custom PHP project.
+
+If a task calls Daddy's Birthday Giveaway a WordPress proof case, correct it. It is the example that proves Gjallr must be broader than WordPress.
+
+## Optional References
+
+External UI libraries are references only. Do not add a UI kit dependency by default. Recovered colors, spacing, screenshots, and layout patterns beat a component library every time.

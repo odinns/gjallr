@@ -11,6 +11,7 @@ const partialNames = [
   'header',
   'hero',
   'sections',
+  'repo-map',
   'pipeline',
   'skills',
   'ai-handoff',
@@ -120,9 +121,16 @@ const showcaseFrames = (frames) =>
   frames
     .map(
       (frame) => `<article class="showcase-frame">
-  <div class="frame-placeholder">
+  ${
+    frame.image
+      ? `<a class="showcase-image" href="${escapeHtml(frame.image)}" aria-label="${escapeHtml(frame.linkLabel ?? frame.title)}">
+    <img src="${escapeHtml(frame.image)}" alt="${escapeHtml(frame.alt ?? frame.title)}" width="1536" height="1024" loading="lazy">
     <span>${escapeHtml(frame.label)}</span>
-  </div>
+  </a>`
+      : `<div class="frame-placeholder">
+    <span>${escapeHtml(frame.label)}</span>
+  </div>`
+  }
   <h3>${escapeHtml(frame.title)}</h3>
   <p>${escapeHtml(frame.body)}</p>
 </article>`,
@@ -154,6 +162,13 @@ const build = async () => {
 
   for (const [name, template] of Object.entries(partials)) {
     page = page.replace(`{{> ${name}}}`, template);
+  }
+
+  if (config.showcase?.frames) {
+    config.showcase.frames = config.showcase.frames.map((frame) => ({
+      ...frame,
+      image: frame.image ? assetPath(config, frame.image) : undefined,
+    }));
   }
 
   const extras = {

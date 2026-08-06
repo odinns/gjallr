@@ -1,0 +1,38 @@
+{
+  "project": "Old Bakery",
+  "verdict": {
+    "confidence": "high",
+    "summary": "Static site material survived. Rebuild from HTML, media references, and CSS evidence."
+  },
+  "safety_findings": [
+    "Old JavaScript referenced but not copied into the report."
+  ],
+  "source_roots": [
+    { "path": ".", "signal": "index.html" }
+  ],
+  "material": {
+    "pages": [
+      {
+        "path": "index.html",
+        "route_hint": "/",
+        "title": "Old Bakery",
+        "text_sample": "Fresh bread before the town wakes up."
+      }
+    ]
+  },
+  "media": [
+    { "path": "assets/bread.jpg" }
+  ],
+  "visual_tokens": {
+    "colors": [
+      { "value": "#8a3b12", "source": "assets/site.css" }
+    ]
+  },
+  "layout_notes": [
+    "Header, hero, content card, and footer are visible in static HTML."
+  ],
+  "wayback_notes": [
+    "No Wayback comparison requested."
+  ],
+  "builder_brief": "Rebuild as a clean Laravel app using Blade, Tailwind v4, and Alpine.js. Keep the bakery routes and content intent."
+}
